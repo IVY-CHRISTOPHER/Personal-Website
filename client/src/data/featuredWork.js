@@ -1,0 +1,40 @@
+const featuredWork = [
+    {
+        id: "featured-work-title",
+        initials: "CB",
+        caption: "CollabBoard app preview",
+        title: "CollabBoard",
+        description: "CollabBoard makes work management easier by helping teams collaborate on work created and assigned by their admin.",
+        stack: "MongoDB / Express / React / Node.js / Tailwind CSS",
+        contributionLabel: "My role",
+        contribution: "Project Manager / Lead Back-End Developer",
+        challenge: "Managing a remote team while leading the back end was new to me. I learned to schedule meetings and run code reviews while coordinating the remote team's schedules.",
+        githubUrl: "https://github.com/IVY-CHRISTOPHER/CollabBoard-WIP/tree/dev",
+    },
+    {
+        id: "featured-rainbow-title",
+        initials: "RO",
+        caption: "Random Operator Generator app preview",
+        title: "Random Operator Generator for Rainbow Six Siege",
+        description: "An app that randomly selects an operator for Rainbow Six Siege players.",
+        stack: "React / JavaScript / Vite",
+        contributionLabel: "What I built",
+        contribution: "I created the generator to learn about components and randomization in React.",
+        challenge: "Getting the operator to randomize meant learning how to use state properly. I worked through it by reviewing the documentation and experimenting.",
+        githubUrl: "https://github.com/IVY-CHRISTOPHER/Personal-Projects/tree/main/RainbowRoulette/client",
+    },
+    {
+        id: "featured-social-title",
+        initials: "SM",
+        caption: "Social media app preview",
+        title: "Coding Dojo Social Media App",
+        description: "A social media app where users can post, comment, message each other in real time, and see when their friends are online or offline.",
+        stack: "MongoDB / Express / React / Node.js / Socket.IO",
+        contributionLabel: "What I built",
+        contribution: "I built this solo project as the final project for my Coding Dojo certification, bringing together what I had learned in the program.",
+        challenge: "The project required a technology not taught in the program. I chose Socket.IO to support real-time posts, comments, messages, and online status.",
+        githubUrl: "https://github.com/IVY-CHRISTOPHER/projects",
+    },
+]
+
+export default featuredWork

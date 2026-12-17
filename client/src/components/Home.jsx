@@ -4,6 +4,8 @@ import Certificate from "../assets/Certificate.jpg"
 import ColorMaster from "../assets/Projects/Javascript/ColorMasters.jpg"
 import Selfi from "../assets/Selfi.jpg"
 import ContactForm from "./ContactForm"
+import FeaturedWork from "./FeaturedWork"
+import featuredWork from "../data/featuredWork"
 import "../styles/Home.css"
 
 const Home = () => {
@@ -11,6 +13,7 @@ const Home = () => {
     return (
         <main className="home-page">
             <div className="container">
+                {/* Introduction, portrait, and links to work and contact sections */}
                 <section className="hero" id="Home">
                     <div className="hero-content">
                         <div className="hero-copy">
@@ -21,7 +24,7 @@ const Home = () => {
                                 <a className="button button-primary" href="#Projects">Explore my work <span aria-hidden="true">↘</span></a>
                                 <a className="button button-text" href="#Contact">Get in touch <span aria-hidden="true">↗</span></a>
                             </div>
-                            <p className="hero-skills">JAVA <span>/</span> PYTHON <span>/</span> MERN <span>/</span> C#</p>
+                            <p className="hero-skills">JAVA <span>/</span> PYTHON <span>/</span> MERN </p>
                         </div>
                         <div className="hero-portrait-wrap">
                             <div className="portrait-accent" aria-hidden="true">CHRIS<br />IVY</div>
@@ -32,12 +35,37 @@ const Home = () => {
                     <a className="hero-scroll" href="#Projects">Scroll to explore <span aria-hidden="true">↓</span></a>
                 </section>
                 <hr/>
+                {/* Project portfolio: featured work first, followed by language-specific projects */}
                 <section className="projects" id="Projects">
                     <div className="section-heading">
                         <p className="eyebrow">Selected experience</p>
                         <h2 className="myProjects">A little of what I make<span>.</span></h2>
                         <p className="section-intro">From full-stack experiments to the foundations that got me here.</p>
                     </div>
+                    {/* Edit the project details and display order in ../data/featuredWork.js */}
+                    {featuredWork.map((project) => (
+                        <FeaturedWork key={project.id} {...project} />
+                    ))}
+                    {/* MERN project and additional experience */}
+                    <div className="mern" id="Mern">
+                        <h2>Mern - Deployed</h2>
+                        <h3>Color Master</h3>
+                        <a href="http://3.133.98.214/home"><img style={{width: "30%", border: "solid black 5px"}} onMouseOver={(e) => {e.target.className="ProjectsOnHover"}} onMouseOut={(e) => {e.target.className=""}} src={ColorMaster} alt="Color Master Home Image" /> </a>
+                        <p>Color Master is an application which allows guests to collect a random generated list of colors and move them around. This also allows a user that is logged in to create and save favorite colors.</p>
+                        <h3>GitHub Links</h3>
+                        <ul>
+                            <li>
+                                <a onMouseOver={(e) => {e.target.id="Github"}} onMouseOut={(e) => {e.target.id=""}} href="https://github.com/IVY-CHRISTOPHER/mern-july">All Of My Mern Experience</a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/IVY-CHRISTOPHER/Movie_DB_Project">MovieDB</a>
+                            </li>
+                            <li>
+                                <a href="https://github.com/IVY-CHRISTOPHER/Sub-Hub">Subscription Tracker (Sub-Hub)</a>
+                            </li>
+                        </ul>
+                    </div>
+                    {/* Java projects */}
                     <div className="java" id="Java">
                         <h2>Java - Not Deployed</h2>
                         <h3>GitHub Links</h3>
@@ -51,6 +79,7 @@ const Home = () => {
                         </ul>
                     </div>
 
+                    {/* Python projects */}
                     <div className="python" id="Python">
                         <h2>Python - Not Deployed</h2>
                         <h3>GitHub Links</h3>
@@ -114,26 +143,8 @@ const Home = () => {
                             </li>
                         </ul>
                     </div>
-
-                    <div className="mern" id="Mern">
-                        <h2>Mern - Deployed</h2>
-                        <h3>Color Master</h3>
-                        <a href="http://3.133.98.214/home"><img style={{width: "30%", border: "solid black 5px"}} onMouseOver={(e) => {e.target.className="ProjectsOnHover"}} onMouseOut={(e) => {e.target.className=""}} src={ColorMaster} alt="Color Master Home Image" /> </a>
-                        <p>Color Master is an application which allows guests to collect a random generated list of colors and move them around. This also allows a user that is logged in to create and save favorite colors.</p>
-                        <h3>GitHub Links</h3>
-                        <ul>
-                            <li>
-                                <a onMouseOver={(e) => {e.target.id="Github"}} onMouseOut={(e) => {e.target.id=""}} href="https://github.com/IVY-CHRISTOPHER/Personal-Projects/tree/main/RainbowRoulette/client">Random Operator Generator For Rainbow Six Siege</a> <br/>
-                            </li>
-                            <li>
-                                <a onMouseOver={(e) => {e.target.id="Github"}} onMouseOut={(e) => {e.target.id=""}} href="https://github.com/IVY-CHRISTOPHER/projects">My Solo Project For The Coding Dojo - Social Media Site</a> <br/>
-                            </li>
-                            <li>
-                                <a onMouseOver={(e) => {e.target.id="Github"}} onMouseOut={(e) => {e.target.id=""}} href="https://github.com/IVY-CHRISTOPHER/mern-july">All Of My Mern Experience</a>
-                            </li>
-                        </ul>
-                    </div>
                 </section>
+                {/* Background, interests, and goals */}
                 <div id="About" className="about">
                     <h1>All About Me! (Chris)</h1>
                     <p>
@@ -145,6 +156,7 @@ const Home = () => {
                         How?    :   I will achieve this dream by working hard and everyday, coding, learning, and testing myself! <br/>
                     </p>
                 </div>
+                {/* Contact links and message form */}
                 <div className="contact" id="Contact">
                     <h1>Contact Me</h1>
                     <div className="contact-copy">
@@ -157,6 +169,7 @@ const Home = () => {
                     </div>
                     <ContactForm />
                 </div>
+                {/* Certificate and asset attribution */}
                 <div className="certifications" id="Certifications">
                     <h1>Coding Dojo Certificate</h1>
                     <a href="https://app.diplomasafe.com/en-US/diploma/da9e865061acdcb92e1957c3eb54a7310c694e7d4" ><img style={{width: "15rem", border: "solid black 5px"}} onMouseOver={(e) => {e.target.className="CertificationsOnHover"}} onMouseOut={(e) => {e.target.className=""}} src={Certificate} alt="Coding Dojo Certificate" /> </a> 
